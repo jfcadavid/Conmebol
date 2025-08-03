@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e8fbbdae6be34521bf413f3eb416015c" Name="Diagram1">
+        <EntityTypeShape EntityType="CONMEBOLModel.CONTRATO" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.JUGADOR" Width="1.5" PointX="3" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.JUNIOR" Width="1.5" PointX="5.25" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.MANAGER" Width="1.5" PointX="5.25" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.MARCA" Width="1.5" PointX="3" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.PAIS" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.PATROCINA" Width="1.5" PointX="3" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.PATROCINADOR" Width="1.5" PointX="0.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.SEDE" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.SELECCION" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.SENIOR" Width="1.5" PointX="5.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.TELMANAG" Width="1.5" PointX="7.5" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.JUGADORSELECCION" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CONMEBOLModel.MARCAPAIS" Width="1.5" PointX="7.75" PointY="3.75" IsExpanded="true" />
+        <AssociationConnector Association="CONMEBOLModel.FK__CONTRATO__CODMAR__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__CONTRATO__IDJUG__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__JUGADOR__CODSEL__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__JUNIOR__ID__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__SENIOR__ID__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__TELMANAG__IDMANA__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__MARCA__CODPAIS__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__PATROCINA__CODSE__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__PATROCINA__NITPA__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.FK__SEDE__CODSEL__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="CONMEBOLModel.MANEJA" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

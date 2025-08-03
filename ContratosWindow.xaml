@@ -1,0 +1,40 @@
+﻿<Window x:Class="ConmebolApp.ContratosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ConmebolApp"
+        mc:Ignorable="d"
+        Title="Gestión de Contratos" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!--FORMULARIO SUPERIOR-->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <ComboBox x:Name="cbJugadores" Width="200" Margin="5" DisplayMemberPath="NOMBRE" SelectedValuePath="ID"/>
+            <ComboBox x:Name="cbMarcas" Width="200" Margin="5" DisplayMemberPath="NOMBRE" SelectedValuePath="CODIGO"/>
+            <TextBox x:Name="txtValor" Text="Valor" Foreground="Gray" Width="80" Margin="5"
+         GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <Button Content="Agregar Contrato" Margin="5" Click="BtnAgregarContrato_Click"/>
+        </StackPanel>
+        <!-- Tabla de contratos -->
+        <DataGrid x:Name="dgContratos" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Jugador" Binding="{Binding JUGADOR.NOMBRE}" Width="*"/>
+                <DataGridTextColumn Header="Marca" Binding="{Binding MARCA.NOMBRE}" Width="*"/>
+                <DataGridTextColumn Header="Valor Contrato" Binding="{Binding VALORCONTRATO}"/>
+                <DataGridTemplateColumn Header="Eliminar">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="X" Click="BtnEliminarContrato_Click" Background="Red" Foreground="White" Width="30"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        
+    </Grid>
+</Window>

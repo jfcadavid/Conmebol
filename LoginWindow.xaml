@@ -1,0 +1,21 @@
+﻿<Window x:Class="ConmebolApp.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ConmebolApp"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="Assets/Estadio_fondo_loggin.png" Stretch="UniformToFill"/>
+        </Grid.Background>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+            <TextBlock Text="LOGIN" Foreground="White" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <TextBox x:Name="txtUsuario" Text="Usuario" Margin="0,0,0,10"/>
+            <PasswordBox x:Name="txtClave" Margin="0,0,0,20"/>
+            <Button Content="Ingresar" Background="#FF007ACC" Foreground="White" Click="BtnIngresar_Click"/>
+        </StackPanel>
+    </Grid>
+
+</Window>

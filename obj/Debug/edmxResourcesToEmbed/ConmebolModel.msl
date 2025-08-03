@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="CONMEBOLModelStoreContainer" CdmEntityContainer="CONMEBOLEntities">
+    <EntitySetMapping Name="CONTRATO">
+      <EntityTypeMapping TypeName="CONMEBOLModel.CONTRATO">
+        <MappingFragment StoreEntitySet="CONTRATO">
+          <ScalarProperty Name="CODMARCA" ColumnName="CODMARCA" />
+          <ScalarProperty Name="IDJUG" ColumnName="IDJUG" />
+          <ScalarProperty Name="VALORCONTRATO" ColumnName="VALORCONTRATO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="JUGADOR">
+      <EntityTypeMapping TypeName="CONMEBOLModel.JUGADOR">
+        <MappingFragment StoreEntitySet="JUGADOR">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODSEL" ColumnName="CODSEL" />
+          <ScalarProperty Name="NUMCAMISETA" ColumnName="NUMCAMISETA" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="JUNIOR">
+      <EntityTypeMapping TypeName="CONMEBOLModel.JUNIOR">
+        <MappingFragment StoreEntitySet="JUNIOR">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ORIGEN" ColumnName="ORIGEN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MANAGER">
+      <EntityTypeMapping TypeName="CONMEBOLModel.MANAGER">
+        <MappingFragment StoreEntitySet="MANAGER">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+          <ScalarProperty Name="AÑOSEXPERIENCIA" ColumnName="AÑOSEXPERIENCIA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MARCA">
+      <EntityTypeMapping TypeName="CONMEBOLModel.MARCA">
+        <MappingFragment StoreEntitySet="MARCA">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CODPAIS" ColumnName="CODPAIS" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAIS">
+      <EntityTypeMapping TypeName="CONMEBOLModel.PAIS">
+        <MappingFragment StoreEntitySet="PAIS">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="CANTHAB" ColumnName="CANTHAB" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PATROCINA">
+      <EntityTypeMapping TypeName="CONMEBOLModel.PATROCINA">
+        <MappingFragment StoreEntitySet="PATROCINA">
+          <ScalarProperty Name="CODSEL" ColumnName="CODSEL" />
+          <ScalarProperty Name="NITPATRO" ColumnName="NITPATRO" />
+          <ScalarProperty Name="VALORAPORTADO" ColumnName="VALORAPORTADO" />
+          <ScalarProperty Name="VALORIMPUESTO" ColumnName="VALORIMPUESTO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PATROCINADOR">
+      <EntityTypeMapping TypeName="CONMEBOLModel.PATROCINADOR">
+        <MappingFragment StoreEntitySet="PATROCINADOR">
+          <ScalarProperty Name="NIT" ColumnName="NIT" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="RSOCIAL" ColumnName="RSOCIAL" />
+          <ScalarProperty Name="AÑOFUND" ColumnName="AÑOFUND" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEDE">
+      <EntityTypeMapping TypeName="CONMEBOLModel.SEDE">
+        <MappingFragment StoreEntitySet="SEDE">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CANTHAB" ColumnName="CANTHAB" />
+          <ScalarProperty Name="CODSEL" ColumnName="CODSEL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SELECCION">
+      <EntityTypeMapping TypeName="CONMEBOLModel.SELECCION">
+        <MappingFragment StoreEntitySet="SELECCION">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SENIOR">
+      <EntityTypeMapping TypeName="CONMEBOLModel.SENIOR">
+        <MappingFragment StoreEntitySet="SENIOR">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="AEXP" ColumnName="AEXP" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="CONMEBOLModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TELMANAG">
+      <EntityTypeMapping TypeName="CONMEBOLModel.TELMANAG">
+        <MappingFragment StoreEntitySet="TELMANAG">
+          <ScalarProperty Name="IDMANAG" ColumnName="IDMANAG" />
+          <ScalarProperty Name="TELEFONO" ColumnName="TELEFONO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="JUGADORSELECCION">
+      <EntityTypeMapping TypeName="CONMEBOLModel.JUGADORSELECCION">
+        <MappingFragment StoreEntitySet="JUGADORSELECCION">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="SELECCION" ColumnName="SELECCION" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NUMCAMISETA" ColumnName="NUMCAMISETA" />
+          <ScalarProperty Name="JUGADOR" ColumnName="JUGADOR" />
+          <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MARCAPAIS">
+      <EntityTypeMapping TypeName="CONMEBOLModel.MARCAPAIS">
+        <MappingFragment StoreEntitySet="MARCAPAIS">
+          <ScalarProperty Name="MARCA" ColumnName="MARCA" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="CODPAIS" ColumnName="CODPAIS" />
+          <ScalarProperty Name="PAIS" ColumnName="PAIS" />
+          <ScalarProperty Name="HABITANTES" ColumnName="HABITANTES" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="MANEJA" TypeName="CONMEBOLModel.MANEJA" StoreEntitySet="MANEJA">
+      <EndProperty Name="JUGADOR">
+        <ScalarProperty Name="ID" ColumnName="IDJUG" />
+      </EndProperty>
+      <EndProperty Name="MANAGER">
+        <ScalarProperty Name="ID" ColumnName="IDMANAGER" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <FunctionImportMapping FunctionImportName="AGREGARCONTRATO" FunctionName="CONMEBOLModel.Store.AGREGARCONTRATO" />
+    <FunctionImportMapping FunctionImportName="AGREGARSELECCION" FunctionName="CONMEBOLModel.Store.AGREGARSELECCION" />
+    <FunctionImportMapping FunctionImportName="BORRARCONTRATO" FunctionName="CONMEBOLModel.Store.BORRARCONTRATO" />
+    <FunctionImportMapping FunctionImportName="BORRARSELECCION" FunctionName="CONMEBOLModel.Store.BORRARSELECCION" />
+    <FunctionImportMapping FunctionImportName="CALCUIMPUESTOS" FunctionName="CONMEBOLModel.Store.CALCUIMPUESTOS" />
+    <FunctionImportMapping FunctionImportName="MODCONTRA" FunctionName="CONMEBOLModel.Store.MODCONTRA" />
+    <FunctionImportMapping FunctionImportName="MODSELECCION" FunctionName="CONMEBOLModel.Store.MODSELECCION" />
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="CONMEBOLModel.Store.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="CONMEBOLModel.Store.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="CONMEBOLModel.Store.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="CONMEBOLModel.Store.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CONMEBOLModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="CONMEBOLModel.Store.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CONMEBOLModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="CONMEBOLModel.Store.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="CONMEBOLModel.Store.sp_upgraddiagrams" />
+  </EntityContainerMapping>
+</Mapping>

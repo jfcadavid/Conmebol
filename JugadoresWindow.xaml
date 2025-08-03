@@ -1,0 +1,76 @@
+﻿<Window x:Class="ConmebolApp.JugadoresWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ConmebolApp"
+        mc:Ignorable="d"
+        Title="Gestión de Jugadores" Height="500" Width="1000">
+
+    <Grid Margin="10">
+        <!-- Dos filas: una para el formulario, otra para la tabla -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Fila 0: formulario y búsqueda -->
+            <RowDefinition Height="*"/>
+            <!-- Fila 1: DataGrid -->
+        </Grid.RowDefinitions>
+
+        <!-- FORMULARIO Y BUSCADOR UNIDOS -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="txtID" Text="ID" Foreground="Gray" Width="80" Margin="5"
+                     GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <TextBox x:Name="txtNombre" Text="Nombre" Foreground="Gray" Width="120" Margin="5"
+                     GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <TextBox x:Name="txtNumCam" Text="N° Camiseta" Foreground="Gray" Width="100" Margin="5"
+                     GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <TextBox x:Name="txtEdad" Text="Edad" Foreground="Gray" Width="80" Margin="5"
+                     GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <TextBox x:Name="txtCodSel" Text="Cod. Selección" Foreground="Gray" Width="100" Margin="5"
+                     GotFocus="TxtBox_GotFocus" LostFocus="TxtBox_LostFocus"/>
+            <Button Content="Agregar" Width="100" Margin="5" Click="BtnAgregar_Click"/>
+            
+            <ComboBox x:Name="cmbSelecciones"
+          Width="150"
+          Margin="5"
+          DisplayMemberPath="NOMBRE"
+          SelectedValuePath="CODIGO"
+          SelectionChanged="cmbSelecciones_SelectionChanged"
+          />
+
+
+            <!-- CAJA DE BÚSQUEDA -->
+            <TextBox x:Name="txtBuscar" Text="Buscar nombre" Width="150" Margin="20,0,5,0"
+                     Foreground="Gray"
+                     GotFocus="TxtBox_GotFocus"
+                     LostFocus="TxtBox_LostFocus"
+                     TextChanged="txtBuscar_TextChanged"/>
+        </StackPanel>
+
+        <!-- TABLA DE JUGADORES -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <DataGrid x:Name="dgJugadores"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="False"
+                      CanUserAddRows="False"
+                      Margin="0"
+                      CellEditEnding="dgJugadores_CellEditEnding">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding ID}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding NOMBRE}" />
+                    <DataGridTextColumn Header="N° Camiseta" Binding="{Binding NUMCAMISETA}" />
+                    <DataGridTextColumn Header="Edad" Binding="{Binding EDAD}" />
+                    <DataGridTextColumn Header="Selección" Binding="{Binding SELECCION.NOMBRE}" IsReadOnly="True"/>
+                    <DataGridTemplateColumn Header="Eliminar">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="TRSH" Click="BtnEliminar_Click" Background="Red" Foreground="White" Width="30"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </ScrollViewer>
+    </Grid>
+</Window>
+

@@ -1,0 +1,430 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CONMEBOLModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CONTRATO">
+    <Key>
+      <PropertyRef Name="CODMARCA" />
+      <PropertyRef Name="IDJUG" />
+    </Key>
+    <Property Name="CODMARCA" Type="Int64" Nullable="false" />
+    <Property Name="IDJUG" Type="Int64" Nullable="false" />
+    <Property Name="VALORCONTRATO" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="MARCA" Relationship="Self.FK__CONTRATO__CODMAR__5535A963" FromRole="CONTRATO" ToRole="MARCA" />
+    <NavigationProperty Name="JUGADOR" Relationship="Self.FK__CONTRATO__IDJUG__5629CD9C" FromRole="CONTRATO" ToRole="JUGADOR" />
+  </EntityType>
+  <EntityType Name="JUGADOR">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" />
+    <Property Name="CODSEL" Type="Int16" />
+    <Property Name="NUMCAMISETA" Type="Int32" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EDAD" Type="Int32" />
+    <NavigationProperty Name="CONTRATO" Relationship="Self.FK__CONTRATO__IDJUG__5629CD9C" FromRole="JUGADOR" ToRole="CONTRATO" />
+    <NavigationProperty Name="SELECCION" Relationship="Self.FK__JUGADOR__CODSEL__5441852A" FromRole="JUGADOR" ToRole="SELECCION" />
+    <NavigationProperty Name="JUNIOR" Relationship="Self.FK__JUNIOR__ID__5812160E" FromRole="JUGADOR" ToRole="JUNIOR" />
+    <NavigationProperty Name="SENIOR" Relationship="Self.FK__SENIOR__ID__59063A47" FromRole="JUGADOR" ToRole="SENIOR" />
+    <NavigationProperty Name="MANAGER" Relationship="Self.MANEJA" FromRole="JUGADOR" ToRole="MANAGER" />
+  </EntityType>
+  <EntityType Name="JUNIOR">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" />
+    <Property Name="ORIGEN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="JUGADOR" Relationship="Self.FK__JUNIOR__ID__5812160E" FromRole="JUNIOR" ToRole="JUGADOR" />
+  </EntityType>
+  <EntityType Name="MANAGER">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EDAD" Type="Int32" />
+    <Property Name="AÑOSEXPERIENCIA" Type="Int32" />
+    <NavigationProperty Name="TELMANAG" Relationship="Self.FK__TELMANAG__IDMANA__44FF419A" FromRole="MANAGER" ToRole="TELMANAG" />
+    <NavigationProperty Name="JUGADOR" Relationship="Self.MANEJA" FromRole="MANAGER" ToRole="JUGADOR" />
+  </EntityType>
+  <EntityType Name="MARCA">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+    </Key>
+    <Property Name="CODIGO" Type="Int64" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CODPAIS" Type="Int16" />
+    <NavigationProperty Name="CONTRATO" Relationship="Self.FK__CONTRATO__CODMAR__5535A963" FromRole="MARCA" ToRole="CONTRATO" />
+    <NavigationProperty Name="PAIS" Relationship="Self.FK__MARCA__CODPAIS__571DF1D5" FromRole="MARCA" ToRole="PAIS" />
+  </EntityType>
+  <EntityType Name="PAIS">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+    </Key>
+    <Property Name="CODIGO" Type="Int16" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AREA" Type="Int64" />
+    <Property Name="CANTHAB" Type="Int64" />
+    <NavigationProperty Name="MARCA" Relationship="Self.FK__MARCA__CODPAIS__571DF1D5" FromRole="PAIS" ToRole="MARCA" />
+  </EntityType>
+  <EntityType Name="PATROCINA">
+    <Key>
+      <PropertyRef Name="CODSEL" />
+      <PropertyRef Name="NITPATRO" />
+    </Key>
+    <Property Name="CODSEL" Type="Int16" Nullable="false" />
+    <Property Name="NITPATRO" Type="Int16" Nullable="false" />
+    <Property Name="VALORAPORTADO" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="VALORIMPUESTO" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="SELECCION" Relationship="Self.FK__PATROCINA__CODSE__4F7CD00D" FromRole="PATROCINA" ToRole="SELECCION" />
+    <NavigationProperty Name="PATROCINADOR" Relationship="Self.FK__PATROCINA__NITPA__5070F446" FromRole="PATROCINA" ToRole="PATROCINADOR" />
+  </EntityType>
+  <EntityType Name="PATROCINADOR">
+    <Key>
+      <PropertyRef Name="NIT" />
+    </Key>
+    <Property Name="NIT" Type="Int16" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RSOCIAL" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AÑOFUND" Type="Int32" />
+    <NavigationProperty Name="PATROCINA" Relationship="Self.FK__PATROCINA__NITPA__5070F446" FromRole="PATROCINADOR" ToRole="PATROCINA" />
+  </EntityType>
+  <EntityType Name="SEDE">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+    </Key>
+    <Property Name="CODIGO" Type="Int16" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CANTHAB" Type="Int64" />
+    <Property Name="CODSEL" Type="Int16" />
+    <NavigationProperty Name="SELECCION" Relationship="Self.FK__SEDE__CODSEL__5165187F" FromRole="SEDE" ToRole="SELECCION" />
+  </EntityType>
+  <EntityType Name="SELECCION">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+    </Key>
+    <Property Name="CODIGO" Type="Int16" Nullable="false" />
+    <Property Name="NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="JUGADOR" Relationship="Self.FK__JUGADOR__CODSEL__5441852A" FromRole="SELECCION" ToRole="JUGADOR" />
+    <NavigationProperty Name="PATROCINA" Relationship="Self.FK__PATROCINA__CODSE__4F7CD00D" FromRole="SELECCION" ToRole="PATROCINA" />
+    <NavigationProperty Name="SEDE" Relationship="Self.FK__SEDE__CODSEL__5165187F" FromRole="SELECCION" ToRole="SEDE" />
+  </EntityType>
+  <EntityType Name="SENIOR">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" />
+    <Property Name="AEXP" Type="Int32" />
+    <NavigationProperty Name="JUGADOR" Relationship="Self.FK__SENIOR__ID__59063A47" FromRole="SENIOR" ToRole="JUGADOR" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="TELMANAG">
+    <Key>
+      <PropertyRef Name="IDMANAG" />
+      <PropertyRef Name="TELEFONO" />
+    </Key>
+    <Property Name="IDMANAG" Type="Int64" Nullable="false" />
+    <Property Name="TELEFONO" Type="Int64" Nullable="false" />
+    <NavigationProperty Name="MANAGER" Relationship="Self.FK__TELMANAG__IDMANA__44FF419A" FromRole="TELMANAG" ToRole="MANAGER" />
+  </EntityType>
+  <EntityType Name="JUGADORSELECCION">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="CODIGO" Type="Int16" Nullable="false" />
+    <Property Name="SELECCION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ID" Type="Int64" Nullable="false" />
+    <Property Name="NUMCAMISETA" Type="Int32" />
+    <Property Name="JUGADOR" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EDAD" Type="Int32" />
+  </EntityType>
+  <EntityType Name="MARCAPAIS">
+    <Key>
+      <PropertyRef Name="CODIGO" />
+      <PropertyRef Name="CODPAIS" />
+    </Key>
+    <Property Name="MARCA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CODIGO" Type="Int64" Nullable="false" />
+    <Property Name="CODPAIS" Type="Int16" Nullable="false" />
+    <Property Name="PAIS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="HABITANTES" Type="Int64" />
+  </EntityType>
+  <Association Name="FK__CONTRATO__CODMAR__5535A963">
+    <End Role="MARCA" Type="Self.MARCA" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CONTRATO" Type="Self.CONTRATO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MARCA">
+        <PropertyRef Name="CODIGO" />
+      </Principal>
+      <Dependent Role="CONTRATO">
+        <PropertyRef Name="CODMARCA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CONTRATO__IDJUG__5629CD9C">
+    <End Role="JUGADOR" Type="Self.JUGADOR" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CONTRATO" Type="Self.CONTRATO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JUGADOR">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CONTRATO">
+        <PropertyRef Name="IDJUG" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__JUGADOR__CODSEL__5441852A">
+    <End Role="SELECCION" Type="Self.SELECCION" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="JUGADOR" Type="Self.JUGADOR" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SELECCION">
+        <PropertyRef Name="CODIGO" />
+      </Principal>
+      <Dependent Role="JUGADOR">
+        <PropertyRef Name="CODSEL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__JUNIOR__ID__5812160E">
+    <End Role="JUGADOR" Type="Self.JUGADOR" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="JUNIOR" Type="Self.JUNIOR" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="JUGADOR">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="JUNIOR">
+        <PropertyRef Name="ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SENIOR__ID__59063A47">
+    <End Role="JUGADOR" Type="Self.JUGADOR" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SENIOR" Type="Self.SENIOR" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="JUGADOR">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SENIOR">
+        <PropertyRef Name="ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TELMANAG__IDMANA__44FF419A">
+    <End Role="MANAGER" Type="Self.MANAGER" Multiplicity="1" />
+    <End Role="TELMANAG" Type="Self.TELMANAG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MANAGER">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="TELMANAG">
+        <PropertyRef Name="IDMANAG" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__MARCA__CODPAIS__571DF1D5">
+    <End Role="PAIS" Type="Self.PAIS" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="MARCA" Type="Self.MARCA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAIS">
+        <PropertyRef Name="CODIGO" />
+      </Principal>
+      <Dependent Role="MARCA">
+        <PropertyRef Name="CODPAIS" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PATROCINA__CODSE__4F7CD00D">
+    <End Role="SELECCION" Type="Self.SELECCION" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="PATROCINA" Type="Self.PATROCINA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SELECCION">
+        <PropertyRef Name="CODIGO" />
+      </Principal>
+      <Dependent Role="PATROCINA">
+        <PropertyRef Name="CODSEL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PATROCINA__NITPA__5070F446">
+    <End Role="PATROCINADOR" Type="Self.PATROCINADOR" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="PATROCINA" Type="Self.PATROCINA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PATROCINADOR">
+        <PropertyRef Name="NIT" />
+      </Principal>
+      <Dependent Role="PATROCINA">
+        <PropertyRef Name="NITPATRO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEDE__CODSEL__5165187F">
+    <End Role="SELECCION" Type="Self.SELECCION" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SEDE" Type="Self.SEDE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SELECCION">
+        <PropertyRef Name="CODIGO" />
+      </Principal>
+      <Dependent Role="SEDE">
+        <PropertyRef Name="CODSEL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="MANEJA">
+    <End Role="JUGADOR" Type="Self.JUGADOR" Multiplicity="*" />
+    <End Role="MANAGER" Type="Self.MANAGER" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="CONMEBOLEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CONTRATO" EntityType="Self.CONTRATO" />
+    <EntitySet Name="JUGADOR" EntityType="Self.JUGADOR" />
+    <EntitySet Name="JUNIOR" EntityType="Self.JUNIOR" />
+    <EntitySet Name="MANAGER" EntityType="Self.MANAGER" />
+    <EntitySet Name="MARCA" EntityType="Self.MARCA" />
+    <EntitySet Name="PAIS" EntityType="Self.PAIS" />
+    <EntitySet Name="PATROCINA" EntityType="Self.PATROCINA" />
+    <EntitySet Name="PATROCINADOR" EntityType="Self.PATROCINADOR" />
+    <EntitySet Name="SEDE" EntityType="Self.SEDE" />
+    <EntitySet Name="SELECCION" EntityType="Self.SELECCION" />
+    <EntitySet Name="SENIOR" EntityType="Self.SENIOR" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="TELMANAG" EntityType="Self.TELMANAG" />
+    <EntitySet Name="JUGADORSELECCION" EntityType="Self.JUGADORSELECCION" />
+    <EntitySet Name="MARCAPAIS" EntityType="Self.MARCAPAIS" />
+    <AssociationSet Name="FK__CONTRATO__CODMAR__5535A963" Association="Self.FK__CONTRATO__CODMAR__5535A963">
+      <End Role="MARCA" EntitySet="MARCA" />
+      <End Role="CONTRATO" EntitySet="CONTRATO" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CONTRATO__IDJUG__5629CD9C" Association="Self.FK__CONTRATO__IDJUG__5629CD9C">
+      <End Role="JUGADOR" EntitySet="JUGADOR" />
+      <End Role="CONTRATO" EntitySet="CONTRATO" />
+    </AssociationSet>
+    <AssociationSet Name="FK__JUGADOR__CODSEL__5441852A" Association="Self.FK__JUGADOR__CODSEL__5441852A">
+      <End Role="SELECCION" EntitySet="SELECCION" />
+      <End Role="JUGADOR" EntitySet="JUGADOR" />
+    </AssociationSet>
+    <AssociationSet Name="FK__JUNIOR__ID__5812160E" Association="Self.FK__JUNIOR__ID__5812160E">
+      <End Role="JUGADOR" EntitySet="JUGADOR" />
+      <End Role="JUNIOR" EntitySet="JUNIOR" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SENIOR__ID__59063A47" Association="Self.FK__SENIOR__ID__59063A47">
+      <End Role="JUGADOR" EntitySet="JUGADOR" />
+      <End Role="SENIOR" EntitySet="SENIOR" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TELMANAG__IDMANA__44FF419A" Association="Self.FK__TELMANAG__IDMANA__44FF419A">
+      <End Role="MANAGER" EntitySet="MANAGER" />
+      <End Role="TELMANAG" EntitySet="TELMANAG" />
+    </AssociationSet>
+    <AssociationSet Name="FK__MARCA__CODPAIS__571DF1D5" Association="Self.FK__MARCA__CODPAIS__571DF1D5">
+      <End Role="PAIS" EntitySet="PAIS" />
+      <End Role="MARCA" EntitySet="MARCA" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PATROCINA__CODSE__4F7CD00D" Association="Self.FK__PATROCINA__CODSE__4F7CD00D">
+      <End Role="SELECCION" EntitySet="SELECCION" />
+      <End Role="PATROCINA" EntitySet="PATROCINA" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PATROCINA__NITPA__5070F446" Association="Self.FK__PATROCINA__NITPA__5070F446">
+      <End Role="PATROCINADOR" EntitySet="PATROCINADOR" />
+      <End Role="PATROCINA" EntitySet="PATROCINA" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEDE__CODSEL__5165187F" Association="Self.FK__SEDE__CODSEL__5165187F">
+      <End Role="SELECCION" EntitySet="SELECCION" />
+      <End Role="SEDE" EntitySet="SEDE" />
+    </AssociationSet>
+    <AssociationSet Name="MANEJA" Association="Self.MANEJA">
+      <End Role="JUGADOR" EntitySet="JUGADOR" />
+      <End Role="MANAGER" EntitySet="MANAGER" />
+    </AssociationSet>
+    <FunctionImport Name="AGREGARCONTRATO">
+      <Parameter Name="CM" Mode="In" Type="Int64" />
+      <Parameter Name="IJ" Mode="In" Type="Int64" />
+      <Parameter Name="VAC" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="AGREGARSELECCION">
+      <Parameter Name="COD" Mode="In" Type="Int16" />
+      <Parameter Name="NOM" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="BORRARCONTRATO">
+      <Parameter Name="CM" Mode="In" Type="Int64" />
+      <Parameter Name="IJ" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="BORRARSELECCION">
+      <Parameter Name="COD" Mode="In" Type="Int16" />
+    </FunctionImport>
+    <FunctionImport Name="CALCUIMPUESTOS" />
+    <FunctionImport Name="MODCONTRA">
+      <Parameter Name="CM" Mode="In" Type="Int64" />
+      <Parameter Name="IJ" Mode="In" Type="Int64" />
+      <Parameter Name="VAC" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="MODSELECCION">
+      <Parameter Name="COD" Mode="In" Type="Int16" />
+      <Parameter Name="NOM" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_alterdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_creatediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_dropdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(CONMEBOLModel.sp_helpdiagramdefinition_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(CONMEBOLModel.sp_helpdiagrams_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_renamediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="new_diagramname" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_upgraddiagrams" />
+  </EntityContainer>
+  <ComplexType Name="sp_helpdiagramdefinition_Result">
+    <Property Type="Int32" Name="version" Nullable="true" />
+    <Property Type="Binary" Name="definition" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagrams_Result">
+    <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+    <Property Type="Int32" Name="OwnerID" Nullable="false" />
+  </ComplexType>
+</Schema>
